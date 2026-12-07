@@ -179,20 +179,20 @@ git clone https://github.com/gjbex/scientific-computing-skills.git \
 
 ### Additional steps for Copilot
 
-Normally, the above step is sufficient for using the skills with Codex.
+The installation of the skills is focused around Codex.
 For (re)using the same skillset with Github Copilot (for VSCode and/or Copilot CLI),
 you may additionally take the following steps:
 
 ```bash
 # Needed for GitHub Copilot CLI
 mkdir -p $HOME/.copilot
-ln -s $HOME/plugins $HOME/.copilot/skills
+ln -s $HOME/plugins/scientific-computing-skills $HOME/.copilot/skills
 echo "export COPILOT_HOME=$HOME/.copilot/skills" >> $HOME/.bashrc
 
 # Needed for GitHub Copilot in VSCode
 mkdir -p $HOME/.agents $HOME/.github
-ln -s $HOME/plugins $HOME/.agents/skills
-ln -s plugins/scientific-computing-skills/ .github/skills
+ln -s $HOME/plugins/scientific-computing-skills $HOME/.agents/skills
+ln -s plugins/scientific-computing-skills/ $HOME/.github/skills
 ```
 
 To make sure your skills are properly digested by Copilot, you may start the `copilot` CLI;
