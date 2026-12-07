@@ -167,6 +167,8 @@ unfinished changes accidentally.
 
 ## Installation
 
+### Preparation for Codex and Copilot
+
 Clone the plugin into the standard local plugin directory:
 
 ```bash
@@ -174,6 +176,33 @@ mkdir -p ~/plugins
 git clone https://github.com/gjbex/scientific-computing-skills.git \
   ~/plugins/scientific-computing-skills
 ```
+
+### Additional steps for Copilot
+
+Normally, the above step is sufficient for using the skills with Codex.
+For (re)using the same skillset with Github Copilot (for VSCode and/or Copilot CLI),
+you may additionally take the following steps:
+
+```bash
+# Needed for GitHub Copilot CLI
+mkdir -p $HOME/.copilot
+ln -s $HOME/plugins $HOME/.copilot/skills
+echo "export COPILOT_HOME=$HOME/.copilot/skills" >> $HOME/.bashrc
+
+# Needed for GitHub Copilot in VSCode
+mkdir -p $HOME/.agents $HOME/.github
+ln -s $HOME/plugins $HOME/.agents/skills
+ln -s plugins/scientific-computing-skills/ .github/skills
+```
+
+To make sure your skills are properly digested by Copilot, you may start the `copilot` CLI;
+you may need to execute `module load copilot-cli` if Copilot is available on your HPC cluster
+as a module.
+Upon `copilot` start, you are asked to confirm trusing your new skill folder (which you may accept or refuse).
+In this way, you are certain that you can use the same skillset by Copilot as well as Codex.
+
+
+### Checks before updating
 
 If `~/plugins/scientific-computing-skills` already exists, inspect it before
 installing. A valid checkout should contain `.git`, `.codex-plugin/plugin.json`,
