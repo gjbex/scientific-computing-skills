@@ -300,6 +300,10 @@ python3 -m py_compile skills/scientific-cli-benchmark/scripts/simple_benchmark.p
 See `CONTRIBUTIONS.md` for contribution scope, repository hygiene, and pull
 request expectations.
 
+## Acknowledgements
+
+* Ehsan Moravveji: GitHub Copilot CLI installation instructions
+
 ## Publication Notes
 
 This project is licensed under the Apache License, Version 2.0. Redistributed
