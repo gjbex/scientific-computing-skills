@@ -167,6 +167,8 @@ unfinished changes accidentally.
 
 ## Installation
 
+### Preparation for Codex and Copilot
+
 Clone the plugin into the standard local plugin directory:
 
 ```bash
@@ -174,6 +176,28 @@ mkdir -p ~/plugins
 git clone https://github.com/gjbex/scientific-computing-skills.git \
   ~/plugins/scientific-computing-skills
 ```
+
+### Additional steps for GitHub Copilot
+
+If you use GitHub Copilot harness, you can expose the same skillset to Copilot,
+so that you add/remove skills in one place, and would not worry about which harness
+you would use.
+
+For that, first make sure you have `copilot` enabled in your `PATH`. That can be by
+pulling the GitHub Copilot pre-built binary or loading the latest `copilot-cli` module
+if available on your HPC platform. Then, you can add any top-level `skills` directory
+to `copilot`, e.g.
+
+```bash
+module load copilot-cli
+copilot skill add ~/plugins/scientific-computing-skills/skills
+copilot skill add /path/to/other/skills/folderA
+
+# to verify whether all skills are discovered
+copilot skill list
+```
+
+### Checks before updating
 
 If `~/plugins/scientific-computing-skills` already exists, inspect it before
 installing. A valid checkout should contain `.git`, `.codex-plugin/plugin.json`,
