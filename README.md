@@ -177,30 +177,25 @@ git clone https://github.com/gjbex/scientific-computing-skills.git \
   ~/plugins/scientific-computing-skills
 ```
 
-### Additional steps for Copilot
+### Additional steps for GitHub Copilot
 
-The installation of the skills is focused around Codex.
-For (re)using the same skillset with Github Copilot (for VSCode and/or Copilot CLI),
-you may additionally take the following steps:
+If you use GitHub Copilot harness, you can expose the same skillset to Copilot,
+so that you add/remove skills in one place, and would not worry about which harness
+you would use.
+
+For that, first make sure you have `copilot` enabled in your `PATH`. That can be by
+pulling the GitHub Copilot pre-built binary or loading the latest `copilot-cli` module
+if available on your HPC platform. Then, you can add any top-level `skills` directory
+to `copilot`, e.g.
 
 ```bash
-# Needed for GitHub Copilot CLI
-mkdir -p $HOME/.copilot
-ln -s $HOME/plugins/scientific-computing-skills $HOME/.copilot/skills
-echo "export COPILOT_HOME=$HOME/.copilot/skills" >> $HOME/.bashrc
+module load copilot-cli
+copilot skill add ~/plugins/scientific-computing-skills/skills
+copilot skill add /path/to/other/skills/folderA
 
-# Needed for GitHub Copilot in VSCode
-mkdir -p $HOME/.agents $HOME/.github
-ln -s $HOME/plugins/scientific-computing-skills $HOME/.agents/skills
-ln -s plugins/scientific-computing-skills/ $HOME/.github/skills
+# to verify whether all skills are discovered
+copilot skill list
 ```
-
-To make sure your skills are properly digested by Copilot, you may start the `copilot` CLI;
-you may need to execute `module load copilot-cli` if Copilot is available on your HPC cluster
-as a module.
-Upon `copilot` start, you are asked to confirm trusing your new skill folder (which you may accept or refuse).
-In this way, you are certain that you can use the same skillset by Copilot as well as Codex.
-
 
 ### Checks before updating
 
