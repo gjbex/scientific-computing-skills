@@ -177,21 +177,24 @@ git clone https://github.com/gjbex/scientific-computing-skills.git \
   ~/plugins/scientific-computing-skills
 ```
 
-### Additional steps for GitHub Copilot
+### Additional steps for GitHub Copilot CLI
 
-If you use GitHub Copilot harness, you can expose the same skillset to Copilot,
-so that you add/remove skills in one place, and would not worry about which harness
-you would use.
+If you use the [GitHub Copilot CLI](https://github.com/github/copilot-cli) harness, you can 
+expose the same skillset to Copilot, so that you add/remove skills in one place without
+worrying about which harness you would use.
 
-For that, first make sure you have `copilot` enabled in your `PATH`. That can be by
-pulling the GitHub Copilot pre-built binary or loading the latest `copilot-cli` module
-if available on your HPC platform. Then, you can add any top-level `skills` directory
-to `copilot`, e.g.
+For that, first make sure you have the `copilot` command-line interface enabled in your `PATH`.
+For that, you may either pull the GitHub Copilot CLI [pre-built binary](https://github.com/github/copilot-cli#installation)
+and update your `PATH`, or by loading the latest `copilot-cli` module (if available
+on your HPC platform).
+
+Then, you can select and add the top-level `skills` directories to `copilot`, e.g.
 
 ```bash
 module load copilot-cli
 copilot skill add ~/plugins/scientific-computing-skills/skills
-copilot skill add /path/to/other/skills/folderA
+copilot skill add /path/to/other/skills/folder
+copilot skill add /path/to/another/skills/folder
 
 # to verify whether all skills are discovered
 copilot skill list
