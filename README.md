@@ -191,7 +191,6 @@ on your HPC platform).
 Then, you can select and add the top-level `skills` directories to `copilot`, e.g.
 
 ```bash
-module load copilot-cli
 copilot skill add ~/plugins/scientific-computing-skills/skills
 copilot skill add /path/to/other/skills/folder
 copilot skill add /path/to/another/skills/folder
